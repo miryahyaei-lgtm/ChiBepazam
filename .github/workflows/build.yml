@@ -21,25 +21,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
-    
-        
-          
       - name: Extract project ZIP
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -type f -iname '*.zip' | head -n 1)
-          if [ -z "$ZIP_FILE" ]; then
-            echo "No ZIP file found"
-            find . -maxdepth 3 -type f
-            exit 1
-          fi
-          echo "Found: $ZIP_FILE"
+          ZIP_FILE="ChiBepazam-Android-Starter-1-1.zip"
+          test -f "$ZIP_FILE"
           unzip -q "$ZIP_FILE" -d project
 
+      - name: Verify launcher icons
+        run: |
+          test -f project/app/src/main/res/mipmap-mdpi/ic_launcher.png
+          test -f project/app/src/main/res/mipmap-hdpi/ic_launcher.png
+          test -f project/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+          test -f project/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+          test -f project/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+          grep -q 'android:icon="@mipmap/ic_launcher"' project/app/src/main/AndroidManifest.xml
 
-      
-        
-      
-  
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
 
       - name: Build APK
         run: gradle -p project assembleDebug
