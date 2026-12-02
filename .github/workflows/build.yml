@@ -21,14 +21,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
+    
+        
+          
       - name: Extract project ZIP
         run: |
-          unzip -q ChiBepazam-Android-Starter.zip -d project
+          ZIP_FILE=$(find . -maxdepth 3 -type f -iname '*.zip' | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "No ZIP file found"
+            find . -maxdepth 3 -type f
+            exit 1
+          fi
+          echo "Found: $ZIP_FILE"
+          unzip -q "$ZIP_FILE" -d project
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 8.9
+
+      
+        
+      
+  
 
       - name: Build APK
         run: gradle -p project assembleDebug
