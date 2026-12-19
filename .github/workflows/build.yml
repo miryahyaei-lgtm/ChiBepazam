@@ -26,7 +26,7 @@ jobs:
           ZIP_FILE="ChiBepazam-Android-Starter-1-1.zip"
           test -f "$ZIP_FILE"
           unzip -q "$ZIP_FILE" -d project
-
+sed -i '/^import androidx.compose.ui.graphics.Color$/a import androidx.compose.ui.graphics.nativeCanvas' project/app/src/main/java/com/nazanin/chibepazam/MainActivity.kt
       - name: Verify launcher icons
         run: |
           test -f project/app/src/main/res/mipmap-mdpi/ic_launcher.png
